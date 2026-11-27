@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+    <!-- Skip to Content Accessibility Link -->
+    <a href="#hero" class="skip-link">Skip to main content</a>
 
     <!-- ─── Three.js Background Canvas ─── -->
     <canvas id="bg-canvas"></canvas>
@@ -165,11 +167,11 @@
                 <!-- Hero Stats Grid -->
                 <div class="hero-stats-grid">
                     <div class="stat-box">
-                        <div class="stat-number">8+</div>
+                        <div class="stat-number">12+</div>
                         <div class="stat-label">GitHub Repositories</div>
                     </div>
                     <div class="stat-box">
-                        <div class="stat-number">5</div>
+                        <div class="stat-number">7</div>
                         <div class="stat-label">Live Deployed Apps</div>
                     </div>
                     <div class="stat-box">
@@ -279,7 +281,8 @@
                         <div class="skill-badges-container">
                             <span class="skill-badge"><i data-lucide="cpu"></i> C</span>
                             <span class="skill-badge"><i data-lucide="cpu"></i> C++</span>
-                            <span class="skill-badge"><i data-lucide="coffee"></i> Java</span>
+                            <span class="skill-badge"><i data-lucide="coffee"></i> Java 17</span>
+                            <span class="skill-badge"><i data-lucide="smartphone"></i> Kotlin</span>
                             <span class="skill-badge"><i data-lucide="binary"></i> Memory Management</span>
                             <span class="skill-badge"><i data-lucide="git-branch"></i> Data Structures</span>
                             <span class="skill-badge"><i data-lucide="shuffle"></i> Algorithms</span>
@@ -299,10 +302,11 @@
                             </div>
                         </div>
                         <div class="skill-badges-container">
-                            <span class="skill-badge"><i data-lucide="atom"></i> React 19</span>
-                            <span class="skill-badge"><i data-lucide="code"></i> TypeScript</span>
-                            <span class="skill-badge"><i data-lucide="file-code"></i> JavaScript (ES6+)</span>
-                            <span class="skill-badge"><i data-lucide="zap"></i> Vite</span>
+                            <span class="skill-badge"><i data-lucide="atom"></i> React 19 / 18</span>
+                            <span class="skill-badge"><i data-lucide="code"></i> TypeScript 5</span>
+                            <span class="skill-badge"><i data-lucide="zap"></i> Vite 6</span>
+                            <span class="skill-badge"><i data-lucide="sparkles"></i> PixiJS 8</span>
+                            <span class="skill-badge"><i data-lucide="activity"></i> Stockfish WASM</span>
                             <span class="skill-badge"><i data-lucide="palette"></i> Tailwind CSS</span>
                             <span class="skill-badge"><i data-lucide="monitor"></i> HTML5 Canvas</span>
                             <span class="skill-badge"><i data-lucide="music"></i> Web Audio API</span>
@@ -324,7 +328,8 @@
                             <span class="skill-badge"><i data-lucide="database"></i> SQL</span>
                             <span class="skill-badge"><i data-lucide="table"></i> Relational DBMS</span>
                             <span class="skill-badge"><i data-lucide="git-merge"></i> 3NF Normalization</span>
-                            <span class="skill-badge"><i data-lucide="hard-drive"></i> LocalStorage Persistence</span>
+                            <span class="skill-badge"><i data-lucide="layers"></i> Zustand</span>
+                            <span class="skill-badge"><i data-lucide="hard-drive"></i> Dexie.js (IndexedDB)</span>
                             <span class="skill-badge"><i data-lucide="network"></i> Game State Trees</span>
                             <span class="skill-badge"><i data-lucide="file-text"></i> Binary File I/O</span>
                         </div>
@@ -342,8 +347,9 @@
                             </div>
                         </div>
                         <div class="skill-badges-container">
-                            <span class="skill-badge"><i data-lucide="git-pull-request"></i> Git</span>
-                            <span class="skill-badge"><i data-lucide="github"></i> GitHub &amp; Pages</span>
+                            <span class="skill-badge"><i data-lucide="git-pull-request"></i> Git &amp; GitHub</span>
+                            <span class="skill-badge"><i data-lucide="globe"></i> GitHub Pages &amp; Vercel</span>
+                            <span class="skill-badge"><i data-lucide="smartphone"></i> Android SDK / ARCore</span>
                             <span class="skill-badge"><i data-lucide="terminal"></i> PowerShell &amp; Bash</span>
                             <span class="skill-badge"><i data-lucide="code"></i> VS Code</span>
                             <span class="skill-badge"><i data-lucide="sliders"></i> Process Streams</span>
@@ -366,13 +372,33 @@
                     <p class="section-subtitle">Real-world applications, live browser deployments, and software engines built from scratch.</p>
                 </div>
 
-                <!-- Projects Filter Bar -->
-                <div class="projects-filter-bar">
-                    <button class="filter-btn active" data-filter="all">All Projects</button>
-                    <button class="filter-btn" data-filter="live">⚡ Live Demos</button>
-                    <button class="filter-btn" data-filter="web">Web &amp; AI</button>
-                    <button class="filter-btn" data-filter="game">Game Engines</button>
-                    <button class="filter-btn" data-filter="system">Systems &amp; DB</button>
+                <!-- Projects Search & Filter Controls -->
+                <div class="projects-controls-wrapper">
+                    <div class="project-search-box">
+                        <i data-lucide="search" class="project-search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="projectSearchInput" 
+                            class="project-search-input" 
+                            placeholder="Search by name, tech, or topic (e.g. React, PixiJS, Stockfish, Java, Kotlin, AI)..." 
+                            aria-label="Search projects by keyword" 
+                        />
+                        <button type="button" id="projectSearchClear" class="project-search-clear" aria-label="Clear search">
+                            <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+                        </button>
+                    </div>
+
+                    <div class="projects-filter-bar" role="toolbar" aria-label="Project category filters">
+                        <button class="filter-btn active" data-filter="all">All Projects</button>
+                        <button class="filter-btn" data-filter="live">⚡ Live Demos (7)</button>
+                        <button class="filter-btn" data-filter="web">Web &amp; AI</button>
+                        <button class="filter-btn" data-filter="game">Games &amp; Sims</button>
+                        <button class="filter-btn" data-filter="system">Systems &amp; Mobile</button>
+                    </div>
+
+                    <div class="projects-counter-badge" id="projectsCounterBadge" aria-live="polite">
+                        Showing <strong>13</strong> of <strong>13</strong> projects
+                    </div>
                 </div>
 
                 <!-- Centralized Dynamic Projects Grid -->

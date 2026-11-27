@@ -9,7 +9,7 @@
  * - title: project name
  * - subtitle: short tagline
  * - category: 'web' | 'game' | 'system'
- * - badge: visual label (e.g., 'Live Web App', 'Live Game', 'CLI Tool')
+ * - badge: visual label (e.g., 'Live Web App', 'Live Game', 'Desktop App', 'Android App')
  * - status: 'live' | 'repo' | 'code'
  * - icon: Lucide icon identifier
  * - isLive: boolean indicating if live demo is deployed
@@ -41,6 +41,26 @@ const PROJECTS_DATA = [
         ],
         techStack: ["TypeScript", "React", "Next.js", "AI Storytelling", "Tailwind CSS", "Vercel"],
         previewTheme: "preview-branchverse"
+    },
+    {
+        id: "coin-crown",
+        title: "Crown & Coin",
+        subtitle: "Medieval Kingdom Tycoon & Economic Simulation",
+        category: "game",
+        badge: "Live Tycoon Game (GH Pages)",
+        status: "live",
+        icon: "crown",
+        isLive: true,
+        liveUrl: "https://hariacharyakhatri.github.io/Coin-Crown/",
+        githubUrl: "https://github.com/HariAcharyaKhatri/Coin-Crown",
+        description: "A deep browser-based medieval idle-clicker, kingdom tycoon, and multi-tier economic simulation game. Engineered with PixiJS 8 graphics, Zustand reactive state management, and Dexie.js (IndexedDB) for persistent offline economy progression.",
+        highlights: [
+            "65 unique buildings across residential, industrial, mining, and military sectors",
+            "55 tradeable and producible goods with supply/demand logistics chains",
+            "Accelerated 2D rendering via PixiJS 8 and client-side IndexedDB persistence"
+        ],
+        techStack: ["React 18", "TypeScript 5", "Vite 5", "PixiJS 8", "Zustand", "Dexie.js (IndexedDB)", "Tailwind CSS"],
+        previewTheme: "preview-coincrown"
     },
     {
         id: "silicon-dynasty",
@@ -123,6 +143,66 @@ const PROJECTS_DATA = [
         previewTheme: "preview-tiger"
     },
     {
+        id: "ancient-chess",
+        title: "Ancient Chess",
+        subtitle: "Classical Indian Chaturanga Interactive Simulation",
+        category: "game",
+        badge: "Live Game (GH Pages)",
+        status: "live",
+        icon: "swords",
+        isLive: true,
+        liveUrl: "https://hariacharyakhatri.github.io/AncientChess/",
+        githubUrl: "https://github.com/HariAcharyaKhatri/AncientChess",
+        description: "An authentic, interactive web simulation of classical Indian Chaturanga (the historical ancestor of modern chess). Implements historical 4-division piece movement vectors, board matrix evaluation, and turn-based state validation.",
+        highlights: [
+            "Historical Chaturanga ruleset including traditional Raja, Gaja, Ashva, and Ratha mechanics",
+            "Matrix-based 8x8 board representation with legal move calculation",
+            "Deployed live on GitHub Pages with responsive interactive board UI"
+        ],
+        techStack: ["JavaScript (ES6+)", "HTML5 Canvas", "Chess Logic", "Board Matrix", "Algorithms"],
+        previewTheme: "preview-chess"
+    },
+    {
+        id: "typex",
+        title: "TYPEX — Master Every Keystroke",
+        subtitle: "High-Performance Desktop Typing Tutor & Arcade Trainer",
+        category: "system",
+        badge: "Desktop Software (Java 17)",
+        status: "repo",
+        icon: "keyboard",
+        isLive: false,
+        liveUrl: null,
+        githubUrl: "https://github.com/HariAcharyaKhatri/TypeX",
+        description: "A high-performance, offline-first desktop typing tutor and arcade trainer built with Java 17 and Swing. Features a 100-lesson structured curriculum across 5 mastery tiers, realistic virtual keyboard emulation, arcade typing mini-games, XP progression, and live analytics charts.",
+        highlights: [
+            "100-lesson structured curriculum with accuracy scoring and WPM analytics",
+            "Realistic virtual keyboard emulation with real-time keypress feedback",
+            "Arcade typing games, gamification tiers, and customized desktop GUI themes"
+        ],
+        techStack: ["Java 17", "Java Swing / Desktop GUI", "Keyboard Emulation", "Analytics Engine", "Gamification"],
+        previewTheme: "preview-typex"
+    },
+    {
+        id: "dimension-detector",
+        title: "Dimension Detector",
+        subtitle: "AI & Depth-Aware 3D Object Measurement Android App",
+        category: "system",
+        badge: "Android Application",
+        status: "repo",
+        icon: "scan",
+        isLive: false,
+        liveUrl: null,
+        githubUrl: "https://github.com/HariAcharyaKhatri/DimensionDetector",
+        description: "An AI-assisted Android application engineered for estimating real-world 3D object dimensions (Length × Width × Height) using camera feeds, ARCore depth awareness, and multi-view photogrammetry guidance.",
+        highlights: [
+            "CameraX and depth-sensor pipeline integration for spatial estimation",
+            "Multi-view scan guidance helping users capture reliable object geometry",
+            "Architected in Kotlin following Android Jetpack & Clean Architecture standards"
+        ],
+        techStack: ["Kotlin", "Android SDK", "ARCore / Depth Sensing", "CameraX", "Computer Vision"],
+        previewTheme: "preview-dimension"
+    },
+    {
         id: "luminary-ide",
         title: "Luminary IDE & Text Editor",
         subtitle: "Desktop Code Editor & Compiler Hub in Java",
@@ -161,26 +241,6 @@ const PROJECTS_DATA = [
         ],
         techStack: ["TypeScript", "Next.js", "Node.js", "Tailwind CSS", "CLI Tooling", "AI Pipeline"],
         previewTheme: "preview-morph"
-    },
-    {
-        id: "ancient-chaturanga",
-        title: "Ancient Chaturanga",
-        subtitle: "Algorithmic Indian Classical Chess Simulation",
-        category: "game",
-        badge: "C++ Engine",
-        status: "code",
-        icon: "swords",
-        isLive: false,
-        liveUrl: null,
-        githubUrl: "https://github.com/HariAcharyaKhatri",
-        description: "A comprehensive chess engine rooted in the historical origins of Chaturanga. Developed from scratch in C++ to execute custom piece movement vectors, board matrix evaluation, checkmate detection algorithms, and strict turn-based rule validation.",
-        highlights: [
-            "Built without external game engines to master algorithmic problem-solving",
-            "Matrix-based board representations with bitwise & coordinate validation",
-            "Deterministic game state trees and rule constraint checks"
-        ],
-        techStack: ["C++", "Game State Architecture", "Algorithms", "Discrete Mathematics"],
-        previewTheme: "preview-chess"
     },
     {
         id: "student-records",

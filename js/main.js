@@ -28,14 +28,22 @@ function initNavigation() {
     const mobileDrawer = document.getElementById("mobileDrawer");
     const navLinks = document.querySelectorAll(".nav-link");
 
-    // Scroll header background transition
+    let isScrolling = false;
+
+    // Scroll header background transition & scroll spy (throttled)
     window.addEventListener("scroll", () => {
-        if (window.scrollY > 40) {
-            header.classList.add("scrolled");
-        } else {
-            header.classList.remove("scrolled");
+        if (!isScrolling) {
+            window.requestAnimationFrame(() => {
+                if (window.scrollY > 40) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+                highlightActiveSection();
+                isScrolling = false;
+            });
+            isScrolling = true;
         }
-        highlightActiveSection();
     }, { passive: true });
 
     // Mobile drawer toggle
@@ -50,24 +58,55 @@ function initNavigation() {
             }
         });
 
-        // Close mobile drawer when clicking any link
+        // Close mobile drawer when clicking any nav link
         mobileDrawer.querySelectorAll("a").forEach(link => {
             link.addEventListener("click", () => {
-                mobileDrawer.classList.remove("active");
-                mobileToggle.setAttribute("aria-expanded", "false");
-                const icon = mobileToggle.querySelector("i");
-                if (icon) {
-                    icon.setAttribute("data-lucide", "menu");
-                    if (window.lucide) lucide.createIcons();
-                }
+                closeMobileDrawer();
             });
         });
+
+        // Close on Escape key press
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && mobileDrawer.classList.contains("active")) {
+                closeMobileDrawer();
+            }
+        });
+
+        // Close when clicking outside of the drawer & toggle
+        document.addEventListener("click", (e) => {
+            if (mobileDrawer.classList.contains("active") &&
+                !mobileDrawer.contains(e.target) &&
+                !mobileToggle.contains(e.target)) {
+                closeMobileDrawer();
+            }
+        });
+
+        function closeMobileDrawer() {
+            mobileDrawer.classList.remove("active");
+            mobileToggle.setAttribute("aria-expanded", "false");
+            const icon = mobileToggle.querySelector("i");
+            if (icon) {
+                icon.setAttribute("data-lucide", "menu");
+                if (window.lucide) lucide.createIcons();
+            }
+        }
     }
 
     // Scroll spy for active link
     function highlightActiveSection() {
         const sections = document.querySelectorAll("section[id]");
-        const scrollPosition = window.scrollY + 140;
+        const scrollPosition = window.scrollY + 160;
+        const reachedBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 60);
+
+        if (reachedBottom) {
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#contact") {
+                    link.classList.add("active");
+                }
+            });
+            return;
+        }
 
         sections.forEach(section => {
             const top = section.offsetTop;
@@ -95,43 +134,121 @@ function initNavigation() {
 }
 
 /**
- * Render Project Cards & Handle Category Filtering
+ * Render Project Cards & Handle Category + Real-Time Search Filtering
  */
 function initProjects() {
     const grid = document.getElementById("projectsGrid");
     const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("projectSearchInput");
+    const clearSearchBtn = document.getElementById("projectSearchClear");
+    const counterBadge = document.getElementById("projectsCounterBadge");
 
     if (!grid) return;
 
-    // Render cards from PROJECTS_DATA
-    renderProjectCards("all");
+    let activeCategory = "all";
+    let activeQuery = "";
 
-    // Setup filter listeners
+    // Initial render
+    filterAndRender();
+
+    // Setup category filter button listeners
     filterButtons.forEach(btn => {
         btn.addEventListener("click", () => {
             filterButtons.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            const filter = btn.getAttribute("data-filter");
-            renderProjectCards(filter);
+            activeCategory = btn.getAttribute("data-filter") || "all";
+            filterAndRender();
         });
     });
 
-    function renderProjectCards(category) {
+    // Real-time live search input listener
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            activeQuery = (e.target.value || "").trim().toLowerCase();
+            if (clearSearchBtn) {
+                clearSearchBtn.style.display = activeQuery ? "inline-flex" : "none";
+            }
+            filterAndRender();
+        });
+    }
+
+    // Clear search button listener
+    if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            activeQuery = "";
+            clearSearchBtn.style.display = "none";
+            searchInput.focus();
+            filterAndRender();
+        });
+    }
+
+    function filterAndRender() {
         if (typeof PROJECTS_DATA === "undefined" || !Array.isArray(PROJECTS_DATA)) {
             console.error("PROJECTS_DATA is not defined or not an array");
             return;
         }
 
-        let filtered = PROJECTS_DATA;
-        if (category === "live") {
-            filtered = PROJECTS_DATA.filter(p => p.isLive === true);
-        } else if (category !== "all") {
-            filtered = PROJECTS_DATA.filter(p => p.category === category);
+        // Apply category filtering
+        let results = PROJECTS_DATA;
+        if (activeCategory === "live") {
+            results = results.filter(p => p.isLive === true);
+        } else if (activeCategory !== "all") {
+            results = results.filter(p => p.category === activeCategory);
+        }
+
+        // Apply search keyword filtering
+        if (activeQuery) {
+            results = results.filter(p => {
+                const titleMatch = (p.title || "").toLowerCase().includes(activeQuery);
+                const subtitleMatch = (p.subtitle || "").toLowerCase().includes(activeQuery);
+                const descMatch = (p.description || "").toLowerCase().includes(activeQuery);
+                const techMatch = (p.techStack || []).some(t => t.toLowerCase().includes(activeQuery));
+                const badgeMatch = (p.badge || "").toLowerCase().includes(activeQuery);
+                return titleMatch || subtitleMatch || descMatch || techMatch || badgeMatch;
+            });
+        }
+
+        // Update counter badge
+        if (counterBadge) {
+            counterBadge.innerHTML = `Showing <strong>${results.length}</strong> of <strong>${PROJECTS_DATA.length}</strong> projects`;
         }
 
         grid.innerHTML = "";
 
-        filtered.forEach(project => {
+        // Empty state
+        if (results.length === 0) {
+            grid.innerHTML = `
+                <div class="projects-empty-state">
+                    <div class="projects-empty-icon">
+                        <i data-lucide="search-x" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h3>No matching projects found</h3>
+                    <p>No projects match "${escapeHtml(activeQuery)}" in the selected category. Try searching for a different language or framework, or reset your filters.</p>
+                    <button class="btn btn-outline btn-sm" id="resetProjectFiltersBtn" type="button">
+                        <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i> Reset All Filters
+                    </button>
+                </div>
+            `;
+            const resetBtn = document.getElementById("resetProjectFiltersBtn");
+            if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                    activeCategory = "all";
+                    activeQuery = "";
+                    if (searchInput) searchInput.value = "";
+                    if (clearSearchBtn) clearSearchBtn.style.display = "none";
+                    filterButtons.forEach(b => {
+                        b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+                    });
+                    filterAndRender();
+                });
+            }
+            if (window.lucide) lucide.createIcons();
+            return;
+        }
+
+        // Render project cards
+        results.forEach(project => {
             const card = document.createElement("article");
             card.className = "project-card";
 
@@ -247,6 +364,13 @@ function initContactForm() {
             return;
         }
 
+        // Basic email syntax sanity check
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showToast("Please provide a valid email address.", "error");
+            return;
+        }
+
         // Generate mailto link for direct communication
         const recipient = "hariacharyakhatri@gmail.com";
         const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
@@ -327,7 +451,7 @@ function updateYear() {
 }
 
 /**
- * Three.js 3D Constellation & Geometric Scene
+ * Three.js 3D Constellation & Geometric Scene (Power & Performance Optimized)
  */
 function initThreeBackground() {
     // Check if user prefers reduced motion
@@ -399,7 +523,7 @@ function initThreeBackground() {
         const particles = new THREE.Points(particleGeo, particleMat);
         scene.add(particles);
 
-        // Mouse Parallax Interaction
+        // Mouse Parallax Interaction (Throttled)
         let mouseX = 0;
         let mouseY = 0;
         let targetX = 0;
@@ -425,9 +549,27 @@ function initThreeBackground() {
             renderer.setSize(width, height);
         });
 
-        // Animation Loop
+        // Animation Loop with Visibility Optimization (saves GPU/battery when tab is hidden)
+        let animId = null;
+        let isTabVisible = !document.hidden;
+
+        document.addEventListener("visibilitychange", () => {
+            isTabVisible = !document.hidden;
+            if (isTabVisible && !animId) {
+                animId = requestAnimationFrame(animate);
+            } else if (!isTabVisible && animId) {
+                cancelAnimationFrame(animId);
+                animId = null;
+            }
+        });
+
         function animate() {
-            requestAnimationFrame(animate);
+            if (!isTabVisible) {
+                animId = null;
+                return;
+            }
+
+            animId = requestAnimationFrame(animate);
 
             targetX += (mouseX - targetX) * 0.03;
             targetY += (mouseY - targetY) * 0.03;
@@ -455,7 +597,7 @@ function initThreeBackground() {
             renderer.render(scene, camera);
         }
 
-        animate();
+        animId = requestAnimationFrame(animate);
     } catch (err) {
         console.warn("3D WebGL background initialization skipped:", err);
     }

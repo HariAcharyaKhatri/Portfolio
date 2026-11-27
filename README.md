@@ -6,7 +6,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hari%20Khatri-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hariacharyakhatri)
 
 > **Welcome to my personal developer portfolio.**  
-> Built with modern web standards, sleek obsidian glassmorphism, responsive UI, subtle interactive 3D particle constellations, and a centralized project management architecture.
+> Built with modern web standards, sleek obsidian glassmorphism, responsive UI, subtle interactive 3D particle constellations, real-time live search, and a centralized project management architecture.
 
 ---
 
@@ -14,25 +14,28 @@
 
 I am **Hari Khatri**, a Bachelor of Computer Applications (BCA) student (3rd Semester) at **Adarsh College of Professional Studies**, Abu Road (affiliated with Mohanlal Sukhadia University / MLSU Udaipur), based in Mount Abu, Rajasthan.
 
-My engineering journey bridges low-level systems programming in **C, C++, and Java** with modern, interactive web applications built with **React 19, TypeScript, Next.js, Vite, and Tailwind CSS**.
+My engineering journey bridges low-level systems programming in **C, C++, Java 17, and Kotlin** with modern, interactive web applications built with **React 19, TypeScript, Next.js, Vite 6, PixiJS 8, and Tailwind CSS**.
 
 ---
 
 ## 🚀 Live & Featured Projects Showcase
 
-All 8 GitHub repositories and all verified live deployments:
+All 12+ public GitHub repositories and verified live deployments:
 
 | Project | Category | Tech Stack | Live Demo | Repository |
 | :--- | :--- | :--- | :---: | :---: |
 | **BranchVerse** | Interactive Storytelling | TypeScript, React, Next.js, AI, Vercel | [Live App (Vercel)](https://branch-verse.vercel.app) | [GitHub](https://github.com/HariAcharyaKhatri/BranchVerse) |
-| **Silicon Dynasty** | Web Simulation | React 19, TypeScript, Vite 6, Tailwind CSS | [Live App (GH Pages)](https://hariacharyakhatri.github.io/Silicon-Dynasty/) | [GitHub](https://github.com/HariAcharyaKhatri/Silicon-Dynasty) |
+| **Crown & Coin** | Medieval Tycoon & Economy Sim | React 18, TypeScript 5, Vite 5, PixiJS 8, Zustand, Dexie | [Live Game (GH Pages)](https://hariacharyakhatri.github.io/Coin-Crown/) | [GitHub](https://github.com/HariAcharyaKhatri/Coin-Crown) |
+| **Silicon Dynasty** | Web PC Empire Sim | React 19, TypeScript, Vite 6, Tailwind CSS | [Live App (GH Pages)](https://hariacharyakhatri.github.io/Silicon-Dynasty/) | [GitHub](https://github.com/HariAcharyaKhatri/Silicon-Dynasty) |
 | **Chess-Review** | Chess Analytics & Stockfish | React 18, TypeScript 5, Vite 6, Stockfish WASM | [Live App (GH Pages)](https://hariacharyakhatri.github.io/Chess-Review/) | [GitHub](https://github.com/HariAcharyaKhatri/Chess-Review) |
-| **CALIGO** | Browser MMORPG | JavaScript, Canvas, Web Audio, LocalStorage | [Play Game (GH Pages)](https://hariacharyakhatri.github.io/Caligo/) | [GitHub](https://github.com/HariAcharyaKhatri/Caligo) |
+| **CALIGO** | Cyberpunk Browser MMORPG | JavaScript, Canvas, Web Audio, LocalStorage | [Play Game (GH Pages)](https://hariacharyakhatri.github.io/Caligo/) | [GitHub](https://github.com/HariAcharyaKhatri/Caligo) |
 | **Bagh-Chal: TIGER-GAMBIT** | Himalayan Strategy Game | JavaScript, HTML5 Canvas, SVG Vector Design | [Play Game (GH Pages)](https://hariacharyakhatri.github.io/TIGER-GAMBIT/) | [GitHub](https://github.com/HariAcharyaKhatri/TIGER-GAMBIT) |
+| **Ancient Chess** | Classical Chaturanga Game | JavaScript, HTML5 Canvas, Board Matrix Logic | [Play Game (GH Pages)](https://hariacharyakhatri.github.io/AncientChess/) | [GitHub](https://github.com/HariAcharyaKhatri/AncientChess) |
+| **TYPEX** | Desktop Typing Tutor & Arcade | Java 17, Java Swing, Custom Keyboard Emulation | *Desktop Application* | [GitHub](https://github.com/HariAcharyaKhatri/TypeX) |
+| **Dimension Detector** | AI & 3D ARCore Measurement | Kotlin, Android SDK, ARCore, CameraX | *Android Application* | [GitHub](https://github.com/HariAcharyaKhatri/DimensionDetector) |
 | **Luminary IDE** | Desktop Text Editor & IDE | Java, Swing / AWT, Process Streams, Parser | *Desktop Application* | [GitHub](https://github.com/HariAcharyaKhatri/LuminaryIDE) |
 | **Morph** | AI Next.js CLI Scaffolder | TypeScript, Next.js, Node.js CLI, Tailwind | *CLI Utility* | [GitHub](https://github.com/HariAcharyaKhatri/Morph) |
 | **Portfolio** | Developer Portfolio | HTML5, CSS3 Glassmorphism, Three.js, Vanilla JS | [Live Site (GH Pages)](https://hariacharyakhatri.github.io/Portfolio/) | [GitHub](https://github.com/HariAcharyaKhatri/Portfolio) |
-| **Ancient Chaturanga** | C++ Chess Engine | C++, Board Matrices, Discrete Algorithms | *Systems Engine* | [Profile](https://github.com/HariAcharyaKhatri) |
 | **Student Record System** | Core Software | C, Direct Binary File I/O (`fread`/`fwrite`) | *Core Software* | [Profile](https://github.com/HariAcharyaKhatri) |
 | **Library DBMS** | Relational Database | SQL, Relational DBMS, 3NF Normalization | *Database Schema* | [Profile](https://github.com/HariAcharyaKhatri) |
 
@@ -40,10 +43,10 @@ All 8 GitHub repositories and all verified live deployments:
 
 ## 🛠️ Technical Arsenal
 
-- **Languages:** C, C++, Java, TypeScript, JavaScript (ES6+), SQL
-- **Frontend & Web:** React 19, Next.js, Vite, Tailwind CSS, HTML5 Canvas, Web Audio API, Stockfish WASM, CSS3 Glassmorphism
-- **Systems & Architecture:** Relational DBMS (3NF Normalization), Memory Management, Data Structures, Algorithms, Game State Machines, Binary File Streams
-- **Developer Tools:** Git, GitHub, GitHub Pages, Vercel, VS Code, PowerShell, Bash, Process Streams, Tally ERP.9
+- **Languages:** C, C++, Java 17, Kotlin, TypeScript, JavaScript (ES6+), SQL
+- **Frontend & Web:** React 19 / 18, Next.js, Vite 6, PixiJS 8, Zustand, Tailwind CSS, HTML5 Canvas, Web Audio API, Stockfish WASM, CSS3 Glassmorphism
+- **Systems & Architecture:** Relational DBMS (3NF Normalization), Dexie.js (IndexedDB), Memory Management, Data Structures, Algorithms, Game State Machines, Binary File Streams
+- **Developer Tools:** Git, GitHub, GitHub Pages, Vercel, Android SDK, ARCore, VS Code, PowerShell, Bash, Process Streams, Tally ERP.9
 
 ---
 
@@ -56,7 +59,7 @@ Portfolio/
 │   └── style.css           # Modern design tokens, glassmorphism, responsive styling
 ├── js/
 │   ├── projects-data.js    # Centralized project data file (easy to add/update projects)
-│   └── main.js             # 3D Three.js canvas, filter engine, smooth scroll, contact actions
+│   └── main.js             # 3D Three.js canvas, real-time search & filter engine, contact actions
 └── README.md               # Project documentation & overview
 ```
 
@@ -88,7 +91,7 @@ To add or update a project, simply open [`js/projects-data.js`](js/projects-data
 }
 ```
 
-The UI will automatically render the new project card with its interactive live demo and source code buttons!
+The UI will automatically render the new project card with live search support, real-time filtering, interactive demo links, and source code buttons!
 
 ---
 
@@ -102,7 +105,7 @@ python -m http.server 3000
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Using Node.js (npx serve):
+### Using Node.js:
 ```bash
 npx serve .
 ```
@@ -116,7 +119,7 @@ This portfolio is configured for zero-build deployment via GitHub Pages:
 1. Push changes to the `main` branch:
    ```bash
    git add .
-   git commit -m "Update portfolio with all GitHub repos and verified live links"
+   git commit -m "Update portfolio with real-time search and new repositories"
    git push origin main
    ```
 2. In the GitHub repository settings:
