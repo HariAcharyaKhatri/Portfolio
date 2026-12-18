@@ -1,0 +1,17 @@
+{
+  "name": "Crown & Coin: The Rise of a Medieval Dynasty",
+  "short_name": "Crown&Coin",
+  "description": "Medieval idle clicker, tycoon, and economic simulation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120e0c",
+  "theme_color": "#c6923b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
